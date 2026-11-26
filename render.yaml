@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: petty-cash-2026
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.address 0.0.0.0 --server.port $PORT --server.headless true --server.maxUploadSize 20
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: APP_PASSWORD
+        sync: false
